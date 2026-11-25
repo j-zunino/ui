@@ -2,13 +2,14 @@ import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
-// TODO: Destructive variant
+// TODO: Invalid state
 
 const buttonVariants = cva(
     [
         "inline-flex shrink-0 items-center justify-center gap-1.5 border border-transparent text-base font-medium select-none",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
         "ring-primary/40 outline-none focus-visible:ring-3 dark:ring-primary/20",
+        "disabled:pointer-events-none disabled:opacity-50",
     ],
     {
         variants: {
@@ -32,6 +33,11 @@ const buttonVariants = cva(
                     "font-bold text-primary underline decoration-primary/20",
                     "hover:decoration-primary",
                     "focus-visible:bg-primary focus-visible:text-primary-foreground focus-visible:decoration-primary-foreground",
+                ],
+                destructive: [
+                    "bg-destructive text-background",
+                    "hover:bg-destructive/80",
+                    "focus-visible:ring-destructive/40 dark:focus-visible:ring-destructive/40",
                 ],
             },
             size: {
