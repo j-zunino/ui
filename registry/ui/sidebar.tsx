@@ -10,10 +10,10 @@ import { useEventCallback } from "usehooks-ts";
 
 // TODO:
 //     - Mobile support
+//     - Adjust SidebarGroupLabel & SidebarGroupAction
 //
 //     Components
 //     - SidebarRail
-//     - SidebarGroupAction
 //     - SidebarMenuAction
 //     - SidebarMenuBadge
 //
@@ -222,13 +222,40 @@ function SidebarGroupLabel({
         props: mergeProps<"div">(
             {
                 className: cn(
-                    "flex pl-2 text-sm text-muted-foreground",
+                    "flex h-7 items-end pl-2 text-sm text-muted-foreground",
                     className,
                 ),
             },
             props,
         ),
         state: { slot: "sidebar-group-label" },
+    });
+}
+
+function SidebarGroupAction({
+    className,
+    render,
+    ...props
+}: useRender.ComponentProps<"button"> & React.ComponentProps<"button">) {
+    return useRender({
+        defaultTagName: "button",
+        props: mergeProps<"button">(
+            {
+                className: cn(
+                    [
+                        buttonVariants({ variant: "secondary", size: "icon" }),
+                        "absolute top-0 right-2 z-40 after:absolute after:-inset-2 md:after:hidden",
+                    ],
+                    className,
+                ),
+            },
+            props,
+        ),
+        render,
+        state: {
+            slot: "sidebar-group-action",
+            sidebar: "group-action",
+        },
     });
 }
 
@@ -343,6 +370,7 @@ export {
     SidebarGroup,
     SidebarGroupContent,
     SidebarGroupLabel,
+    SidebarGroupAction,
     SidebarHeader,
     SidebarInput,
     SidebarInset,
