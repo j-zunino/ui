@@ -1,4 +1,6 @@
 import { Button, buttonVariants } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Separator } from "@/components/ui/separator";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { IconLayoutSidebar } from "@tabler/icons-react";
@@ -14,8 +16,6 @@ import { useEventCallback } from "usehooks-ts";
 //     - SidebarGroupAction
 //     - SidebarMenuAction
 //     - SidebarMenuBadge
-//     - SidebarSeparator
-//     - SidebarInput
 //
 //     SidebarMenuButton
 //     - peer/menu-button class so MenuAction and MenuBadge can position/hover
@@ -153,6 +153,14 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
             {...props}
         />
     );
+}
+
+function SidebarInput(props: React.ComponentProps<typeof Input>) {
+    return <Input data-slot="sidebar-input" {...props} />;
+}
+
+function SidebarSeparator(props: React.ComponentProps<typeof Separator>) {
+    return <Separator data-slot="sidebar-separator" {...props} />;
 }
 
 function SidebarSection({
@@ -338,6 +346,7 @@ export {
     SidebarGroupContent,
     SidebarGroupLabel,
     SidebarHeader,
+    SidebarInput,
     SidebarInset,
     SidebarMenu,
     SidebarMenuButton,
@@ -346,6 +355,7 @@ export {
     SidebarMenuSubButton,
     SidebarMenuSubItem,
     SidebarProvider,
+    SidebarSeparator,
     SidebarTrigger,
     useSidebar,
 };
