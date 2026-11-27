@@ -18,10 +18,14 @@ const buttonVariants = cva(
                     "bg-primary text-primary-foreground",
                     "hover:bg-primary/90",
                 ],
+                secondary: [
+                    "text-foreground",
+                    "hover:bg-foreground/10 hover:text-foreground",
+                    // "focus-visible:bg-primary focus-visible:text-primary-foreground",
+                ],
                 ghost: [
                     "text-primary",
                     "hover:bg-primary hover:text-primary-foreground",
-                    "data-active:bg-primary data-active:text-primary-foreground",
                     // "focus-visible:bg-primary focus-visible:text-primary-foreground",
                 ],
                 outline: [
