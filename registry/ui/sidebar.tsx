@@ -127,7 +127,7 @@ function SidebarTrigger({
     return (
         <Button
             data-slot="sidebar-trigger"
-            variant="ghost"
+            variant="secondary"
             size="icon"
             className={cn(className)}
             onClick={(event) => {
@@ -278,11 +278,9 @@ function SidebarMenuButton({
             {
                 className: cn(
                     [
-                        buttonVariants({
-                            variant: isActive ? "default" : "ghost",
-                        }),
+                        buttonVariants({ variant: "secondary" }),
                         "w-full justify-start",
-                        !isActive && "text-sidebar-foreground",
+                        "data-active:bg-foreground/10",
                     ],
                     className,
                 ),
