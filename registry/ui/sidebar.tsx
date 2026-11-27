@@ -1,22 +1,15 @@
+import { Button, buttonVariants } from "@/components/ui/button";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
+import { IconLayoutSidebar } from "@tabler/icons-react";
 import { cn } from "cn";
 import * as React from "react";
-import { buttonVariants } from "./button";
+import { useEventCallback } from "usehooks-ts";
 
 // TODO:
-//     Context & state
-//     - SidebarContext + useSidebar (state, open, setOpen, openMobile, setOpenMobile, isMobile, toggleSidebar)
-//     - SidebarProvider: defaultOpen, open, onOpenChange
-//     - Keyboard shortcut
-//     - Cookie persistence
-//     - Mobile sheet (openMobile)
-//
-//     Sidebar
-//     - data-state, data-collapsible
+//     - Mobile support
 //
 //     Components
-//     - SidebarTrigger
 //     - SidebarRail
 //     - SidebarGroupAction
 //     - SidebarMenuAction
@@ -27,6 +20,9 @@ import { buttonVariants } from "./button";
 //     SidebarMenuButton
 //     - peer/menu-button class so MenuAction and MenuBadge can position/hover
 //     - Replace isActive with aria-current
+//
+// NOTE:
+//     - Shortcut: bind useSidebar().toggleSidebar  to (useEventListener, TanStack Hotkeys, etc.)
 
 const CONFIG = {
     cookie: {
@@ -39,32 +35,110 @@ const CONFIG = {
     },
 };
 
-function SidebarProvider({ className, ...props }: React.ComponentProps<"div">) {
+type SidebarContextValue = {
+    open: boolean;
+    setOpen: (open: boolean) => void;
+    toggleSidebar: () => void;
+};
+
+const SidebarContext = React.createContext<SidebarContextValue | null>(null);
+
+function useSidebar() {
+    const context = React.useContext(SidebarContext);
+    if (!context) {
+        throw new Error("useSidebar must be used within a SidebarProvider.");
+    }
+
+    return context;
+}
+
+function SidebarProvider({
+    defaultOpen = true,
+    open: openProp,
+    onOpenChange,
+    className,
+    style,
+    ...props
+}: React.ComponentProps<"div"> & {
+    defaultOpen?: boolean;
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
+}) {
+    const [_open, _setOpen] = React.useState(defaultOpen);
+    const open = openProp ?? _open;
+
+    const setOpen = useEventCallback((next: boolean) => {
+        if (openProp === undefined) _setOpen(next);
+        onOpenChange?.(next);
+        document.cookie = `${CONFIG.cookie.name}=${next};path=/;max-age=${CONFIG.cookie.max_age}`;
+    });
+
+    const toggleSidebar = useEventCallback(() => {
+        setOpen(!open);
+    });
+
+    const value = React.useMemo<SidebarContextValue>(
+        () => ({ open, setOpen, toggleSidebar }),
+        [open, setOpen, toggleSidebar],
+    );
+
     return (
-        <div
-            data-slot="sidebar-provider"
-            style={
-                {
-                    "--sidebar-width": CONFIG.size.desktop,
-                    "--sidebar-width-mobile": CONFIG.size.mobile,
-                } as React.CSSProperties
-            }
-            className={cn("flex min-h-svh w-full", className)}
+        <SidebarContext.Provider value={value}>
+            <div
+                data-slot="sidebar-provider"
+                style={
+                    {
+                        "--sidebar-width": CONFIG.size.desktop,
+                        "--sidebar-width-mobile": CONFIG.size.mobile,
+                        ...style,
+                    } as React.CSSProperties
+                }
+                className={cn("flex min-h-svh w-full", className)}
+                {...props}
+            />
+        </SidebarContext.Provider>
+    );
+}
+
+function Sidebar({ className, ...props }: React.ComponentProps<"aside">) {
+    const { open } = useSidebar();
+
+    return (
+        <aside
+            data-slot="sidebar"
+            data-state={open ? "open" : "closed"}
+            className={cn(
+                "sticky top-0 flex h-svh w-(--sidebar-width) shrink-0 flex-col gap-2 self-start bg-sidebar",
+                "data-[state=closed]:hidden",
+                className,
+            )}
             {...props}
         />
     );
 }
 
-function Sidebar({ className, ...props }: React.ComponentProps<"aside">) {
+function SidebarTrigger({
+    className,
+    onClick,
+    ...props
+}: React.ComponentProps<typeof Button>) {
+    const { toggleSidebar } = useSidebar();
+
     return (
-        <aside
-            data-slot="sidebar"
-            className={cn(
-                "sticky top-0 hidden h-svh w-(--sidebar-width) shrink-0 flex-col gap-2 self-start bg-sidebar md:flex",
-                className,
-            )}
+        <Button
+            data-slot="sidebar-trigger"
+            variant="ghost"
+            size="icon"
+            className={cn(className)}
+            onClick={(event) => {
+                onClick?.(event);
+                toggleSidebar();
+            }}
             {...props}
-        />
+        >
+            <IconLayoutSidebar />
+            <span className="sr-only">Toggle Sidebar</span>
+        </Button>
     );
 }
 
@@ -214,7 +288,6 @@ function SidebarMenuButton({
     });
 }
 
-//
 function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
     return (
         <ul
@@ -273,4 +346,6 @@ export {
     SidebarMenuSubButton,
     SidebarMenuSubItem,
     SidebarProvider,
+    SidebarTrigger,
+    useSidebar,
 };
