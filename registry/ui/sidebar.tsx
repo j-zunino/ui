@@ -14,11 +14,9 @@ import { useEventCallback } from "usehooks-ts";
 //
 //     Components
 //     - SidebarRail
-//     - SidebarMenuAction
 //     - SidebarMenuBadge
 //
 //     SidebarMenuButton
-//     - peer/menu-button class so MenuAction and MenuBadge can position/hover
 //     - Replace isActive with aria-current
 //
 // NOTE:
@@ -286,7 +284,7 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
     return (
         <li
             data-slot="sidebar-menu-item"
-            className={cn("relative", className)}
+            className={cn("relative flex flex-col", className)}
             {...props}
         />
     );
@@ -306,7 +304,9 @@ function SidebarMenuButton({
                 className: cn(
                     [
                         buttonVariants({ variant: "secondary" }),
-                        "w-full justify-start",
+                        "peer/menu-button w-full justify-start",
+                        "[&:has(+[data-sidebar=menu-action])]:pr-8! [&:has(>[data-sidebar=menu-action])]:pr-8!",
+                        "[&:has(+[data-sidebar=menu-action]:hover)]:bg-foreground/10 [&:has(>[data-sidebar=menu-action]:hover)]:bg-foreground/10",
                         "data-active:bg-foreground/10",
                     ],
                     className,
@@ -316,7 +316,36 @@ function SidebarMenuButton({
         ),
         state: {
             slot: "sidebar-menu-button",
+            sidebar: "menu-button",
             active: isActive,
+        },
+    });
+}
+
+function SidebarMenuAction({
+    className,
+    render,
+    ...props
+}: useRender.ComponentProps<"button"> & React.ComponentProps<"button">) {
+    return useRender({
+        defaultTagName: "button",
+        props: mergeProps<"button">(
+            {
+                className: cn(
+                    [
+                        buttonVariants({ variant: "secondary", size: "icon" }),
+                        "absolute top-0 right-0",
+                        "opacity-0 peer-hover/menu-button:opacity-100 peer-focus-visible/menu-button:opacity-100 peer-data-active/menu-button:opacity-100 hover:opacity-100 focus-visible:opacity-100",
+                    ],
+                    className,
+                ),
+            },
+            props,
+        ),
+        render,
+        state: {
+            slot: "sidebar-menu-action",
+            sidebar: "menu-action",
         },
     });
 }
@@ -375,6 +404,7 @@ export {
     SidebarInput,
     SidebarInset,
     SidebarMenu,
+    SidebarMenuAction,
     SidebarMenuButton,
     SidebarMenuItem,
     SidebarMenuSub,
