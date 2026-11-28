@@ -169,7 +169,7 @@ function SidebarSection({
     return (
         <div
             data-slot={slot}
-            className={cn("flex flex-col p-2", className)}
+            className={cn("flex flex-col", className)}
             {...props}
         />
     );
@@ -200,10 +200,7 @@ function SidebarGroup({ className, ...props }: React.ComponentProps<"div">) {
     return (
         <div
             data-slot="sidebar-group"
-            className={cn(
-                "relative flex w-full min-w-0 flex-col px-2",
-                className,
-            )}
+            className={cn("relative flex w-full min-w-0 flex-col", className)}
             {...props}
         />
     );
@@ -242,7 +239,7 @@ function SidebarGroupAction({
                 className: cn(
                     [
                         buttonVariants({ variant: "secondary", size: "icon" }),
-                        "absolute top-0 right-2 z-40 after:absolute after:-inset-2 md:after:hidden",
+                        "absolute top-0 right-0 z-40 after:absolute after:-inset-2 md:after:hidden",
                     ],
                     className,
                 ),
@@ -305,7 +302,7 @@ function SidebarMenuButton({
                     [
                         buttonVariants({ variant: "secondary" }),
                         "peer/menu-button w-full justify-start",
-                        "[&:has(+[data-sidebar=menu-action])]:pr-8! [&:has(>[data-sidebar=menu-action])]:pr-8!",
+                        "[&:has(+[data-sidebar=menu-action])]:pr-8 [&:has(>[data-sidebar=menu-action])]:pr-8",
                         "[&:has(+[data-sidebar=menu-action]:hover)]:bg-foreground/10 [&:has(>[data-sidebar=menu-action]:hover)]:bg-foreground/10",
                         "data-active:bg-foreground/10",
                     ],
@@ -356,7 +353,7 @@ function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
             data-slot="sidebar-menu-sub"
             data-sidebar="menu-sub"
             className={cn(
-                "ml-4.5 flex min-w-0 flex-col border-l border-sidebar-border",
+                "ml-5 flex min-w-0 flex-col border-l border-sidebar-border",
                 className,
             )}
             {...props}
@@ -372,7 +369,7 @@ function SidebarMenuSubItem({
         <li
             data-slot="sidebar-menu-sub-item"
             data-sidebar="menu-sub-item"
-            className={cn("relative inline-flex pl-2", className)}
+            className={cn("relative inline-flex pl-1.5", className)}
             {...props}
         />
     );
