@@ -10,7 +10,7 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
             data-slot="checkbox"
             className={cn(
                 [
-                    "relative flex size-4 shrink-0 items-center justify-center border border-primary outline-none",
+                    "relative flex size-4 shrink-0 items-center justify-center border-2 border-primary outline-none",
                     "data-checked:bg-primary data-checked:text-primary-foreground",
                     "ring-primary/40 outline-none focus-visible:ring-3 dark:ring-primary/20",
                 ],

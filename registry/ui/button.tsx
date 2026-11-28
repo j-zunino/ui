@@ -6,7 +6,7 @@ import { cn } from "cn";
 
 const buttonVariants = cva(
     [
-        "inline-flex shrink-0 items-center justify-center gap-1.5 border border-transparent text-base font-medium select-none",
+        "inline-flex shrink-0 items-center justify-center gap-1.5 border-2 border-transparent text-base font-medium select-none",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
         "ring-primary/40 outline-none focus-visible:ring-3 dark:ring-primary/20",
         "disabled:pointer-events-none disabled:opacity-50",
