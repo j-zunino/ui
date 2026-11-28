@@ -31,7 +31,7 @@ const buttonVariants = cva(
                 outline: [
                     "border-primary text-primary",
                     "hover:bg-primary hover:text-primary-foreground",
-                    // "focus-visible:bg-primary focus-visible:text-primary-foreground",
+                    "focus-visible:bg-primary focus-visible:text-primary-foreground",
                 ],
                 link: [
                     "font-bold text-primary underline decoration-primary/20",
@@ -39,9 +39,9 @@ const buttonVariants = cva(
                     "focus-visible:bg-primary focus-visible:text-primary-foreground focus-visible:decoration-primary-foreground",
                 ],
                 destructive: [
-                    "bg-destructive text-background",
-                    "hover:bg-destructive/20 hover:text-destructive",
-                    "focus-visible:ring-destructive/40 dark:focus-visible:ring-destructive/40",
+                    "border-destructive text-destructive",
+                    "hover:bg-destructive hover:text-primary-foreground",
+                    "focus-visible:bg-destructive focus-visible:text-background focus-visible:ring-destructive/40 dark:focus-visible:ring-destructive/40",
                 ],
             },
             size: {
