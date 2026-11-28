@@ -9,14 +9,14 @@ const buttonVariants = cva(
         "inline-flex shrink-0 items-center justify-center gap-1.5 border-2 border-transparent text-base font-medium select-none",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
         "ring-primary/40 outline-none focus-visible:ring-3 dark:ring-primary/20",
-        "disabled:pointer-events-none disabled:opacity-50",
+        "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
     ],
     {
         variants: {
             variant: {
                 default: [
                     "bg-primary text-primary-foreground",
-                    "hover:bg-primary/90",
+                    "hover:bg-foreground",
                 ],
                 secondary: [
                     "text-foreground",
@@ -40,7 +40,7 @@ const buttonVariants = cva(
                 ],
                 destructive: [
                     "bg-destructive text-background",
-                    "hover:bg-destructive/80",
+                    "hover:bg-destructive/20 hover:text-destructive",
                     "focus-visible:ring-destructive/40 dark:focus-visible:ring-destructive/40",
                 ],
             },
