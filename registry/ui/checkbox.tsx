@@ -12,7 +12,7 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
                 [
                     "relative flex size-4 shrink-0 items-center justify-center border-2 border-border outline-none",
                     "data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground",
-                    "ring-primary/40 outline-none focus-visible:ring-3 dark:ring-primary/20",
+                    "ring-primary/40 outline-none focus-visible:border-primary focus-visible:ring-3 dark:ring-primary/20",
                     "data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50",
                     "aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/40 aria-invalid:focus-visible:border-destructive aria-invalid:data-checked:bg-destructive",
                 ],
