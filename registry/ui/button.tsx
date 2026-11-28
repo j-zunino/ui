@@ -33,9 +33,10 @@ const buttonVariants = cva(
                     "focus-visible:bg-primary focus-visible:text-primary-foreground",
                 ],
                 link: [
-                    "font-bold text-primary underline decoration-primary/20",
-                    "hover:decoration-primary",
+                    "font-bold text-primary underline decoration-foreground/40",
+                    "hover:bg-primary hover:text-primary-foreground hover:decoration-primary-foreground",
                     "focus-visible:bg-primary focus-visible:text-primary-foreground focus-visible:decoration-primary-foreground",
+                    "px-0!",
                 ],
                 destructive: [
                     "border-destructive text-destructive ring-destructive/40!",
