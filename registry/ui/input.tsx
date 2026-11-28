@@ -2,9 +2,7 @@ import * as React from "react";
 import { Input as InputPrimitive } from "@base-ui/react/input";
 import { cn } from "cn";
 
-// TODO:
-//     - Style type: file
-//     - Style state: disabled, invalid
+// TODO: Style type: file
 
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
     return (
@@ -17,7 +15,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
                     "ring-primary/40 outline-none dark:ring-primary/20",
                     "focus-visible:border-primary focus-visible:ring-3",
                     "placeholder:text-muted-foreground",
-                    "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
+                    "disabled:cursor-not-allowed disabled:opacity-50",
                     "aria-invalid:border-destructive aria-invalid:text-destructive aria-invalid:ring-destructive/40! aria-invalid:focus-visible:border-destructive",
                 ],
                 className,

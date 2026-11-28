@@ -17,7 +17,7 @@ import { useEventCallback } from "usehooks-ts";
 //     - SidebarMenuBadge
 //
 //     SidebarMenuButton
-//     - Replace isActive with aria-current
+//     - isActive sets aria-current="page" for navigation items
 //
 // NOTE:
 //     - Shortcut: bind useSidebar().toggleSidebar  to (useEventListener, TanStack Hotkeys, etc.)
@@ -120,13 +120,14 @@ function SidebarTrigger({
     onClick,
     ...props
 }: React.ComponentProps<typeof Button>) {
-    const { toggleSidebar } = useSidebar();
+    const { open, toggleSidebar } = useSidebar();
 
     return (
         <Button
             data-slot="sidebar-trigger"
             variant="secondary"
             size="icon"
+            aria-expanded={open}
             className={cn(className)}
             onClick={(event) => {
                 onClick?.(event);
@@ -135,7 +136,7 @@ function SidebarTrigger({
             {...props}
         >
             <IconLayoutSidebar />
-            <span className="sr-only">Toggle Sidebar</span>
+            <span className="sr-only">Toggle sidebar</span>
         </Button>
     );
 }
@@ -169,7 +170,7 @@ function SidebarSection({
     return (
         <div
             data-slot={slot}
-            className={cn("flex flex-col", className)}
+            className={cn("flex flex-col gap-2", className)}
             {...props}
         />
     );
@@ -239,7 +240,7 @@ function SidebarGroupAction({
                 className: cn(
                     [
                         buttonVariants({ variant: "secondary", size: "icon" }),
-                        "absolute top-0 right-0 z-40 after:absolute after:-inset-2 md:after:hidden",
+                        "absolute inset-e-0 top-0 z-40",
                     ],
                     className,
                 ),
@@ -304,10 +305,11 @@ function SidebarMenuButton({
                         "peer/menu-button w-full justify-start",
                         "[&:has(+[data-sidebar=menu-action])]:pr-8 [&:has(>[data-sidebar=menu-action])]:pr-8",
                         "[&:has(+[data-sidebar=menu-action]:hover)]:bg-foreground/10 [&:has(>[data-sidebar=menu-action]:hover)]:bg-foreground/10",
-                        "data-active:bg-foreground/10",
+                        "data-active:bg-foreground/10 [aria-current=page]:bg-foreground/10",
                     ],
                     className,
                 ),
+                "aria-current": isActive ? "page" : undefined,
             },
             props,
         ),
@@ -331,8 +333,8 @@ function SidebarMenuAction({
                 className: cn(
                     [
                         buttonVariants({ variant: "secondary", size: "icon" }),
-                        "absolute top-0 right-0",
-                        "opacity-0 peer-hover/menu-button:opacity-100 peer-focus-visible/menu-button:opacity-100 peer-data-active/menu-button:opacity-100 hover:opacity-100 focus-visible:opacity-100",
+                        "absolute inset-e-0 top-0",
+                        "opacity-0 peer-hover/menu-button:opacity-100 peer-focus-visible/menu-button:opacity-100 peer-data-active/menu-button:opacity-100 hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100",
                     ],
                     className,
                 ),
@@ -353,7 +355,7 @@ function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
             data-slot="sidebar-menu-sub"
             data-sidebar="menu-sub"
             className={cn(
-                "ml-5 flex min-w-0 flex-col border-l border-sidebar-border",
+                "ml-5 flex min-w-0 flex-col border-s border-sidebar-border",
                 className,
             )}
             {...props}
@@ -394,9 +396,9 @@ export {
     SidebarContent,
     SidebarFooter,
     SidebarGroup,
+    SidebarGroupAction,
     SidebarGroupContent,
     SidebarGroupLabel,
-    SidebarGroupAction,
     SidebarHeader,
     SidebarInput,
     SidebarInset,

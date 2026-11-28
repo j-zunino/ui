@@ -9,7 +9,7 @@ const buttonVariants = cva(
         "inline-flex shrink-0 items-center justify-center gap-1.5 border-2 border-transparent text-base font-medium select-none",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
         "ring-primary/40 outline-none focus-visible:ring-3 dark:ring-primary/20",
-        "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50",
+        "disabled:cursor-not-allowed disabled:opacity-50",
     ],
     {
         variants: {
@@ -19,14 +19,13 @@ const buttonVariants = cva(
                     "hover:bg-foreground",
                 ],
                 secondary: [
-                    "text-foreground",
-                    "hover:bg-foreground/10 hover:text-foreground",
-                    // "focus-visible:bg-primary focus-visible:text-primary-foreground",
+                    "text-foreground ring-foreground/20!",
+                    "hover:bg-foreground/10",
+                    "focus-visible:bg-foreground/10",
                 ],
                 ghost: [
                     "text-primary",
                     "hover:bg-primary hover:text-primary-foreground",
-                    // "focus-visible:bg-primary focus-visible:text-primary-foreground",
                 ],
                 outline: [
                     "border-primary text-primary",
@@ -39,9 +38,9 @@ const buttonVariants = cva(
                     "focus-visible:bg-primary focus-visible:text-primary-foreground focus-visible:decoration-primary-foreground",
                 ],
                 destructive: [
-                    "border-destructive text-destructive",
+                    "border-destructive text-destructive ring-destructive/40!",
                     "hover:bg-destructive hover:text-primary-foreground",
-                    "focus-visible:bg-destructive focus-visible:text-background focus-visible:ring-destructive/40 dark:focus-visible:ring-destructive/40",
+                    "focus-visible:bg-destructive focus-visible:text-background",
                 ],
             },
             size: {
