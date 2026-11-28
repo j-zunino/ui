@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { WebSidebar } from "@/components/web/sidebar";
+import { MDXProvider } from "@mdx-js/react";
 import { Link, Outlet, createRootRoute } from "@tanstack/react-router";
 
 export const Route = createRootRoute({
@@ -25,7 +26,9 @@ function Root() {
             <WebSidebar />
 
             <SidebarInset>
-                <Outlet />
+                <MDXProvider>
+                    <Outlet />
+                </MDXProvider>
             </SidebarInset>
         </SidebarProvider>
     );
