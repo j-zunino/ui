@@ -1,27 +1,32 @@
-import Header from "@/components/ui/header";
-import { Separator } from "@/components/ui/separator";
-import { Outlet, createRootRoute } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { WebSidebar } from "@/components/web/sidebar";
+import { Link, Outlet, createRootRoute } from "@tanstack/react-router";
 
 export const Route = createRootRoute({
     component: Root,
     notFoundComponent: () => (
-        <main className="flex grow flex-col items-center justify-center">
-            <div className="flex items-center gap-4">
-                <h1 className="text-2xl font-bold">404</h1>
-                <Separator orientation="vertical" />
-                <h2 className="text-secondary-foreground">
-                    This page could not be found.
-                </h2>
-            </div>
+        <main className="p-2">
+            <h1 className="font-bold">404 - nothing here</h1>
+            <Button
+                variant="link"
+                render={<Link to="/" />}
+                nativeButton={false}
+            >
+                go back
+            </Button>
         </main>
     ),
 });
 
 function Root() {
     return (
-        <div className="flex min-h-dvh flex-col overflow-y-auto">
-            <Header />
-            <Outlet />
-        </div>
+        <SidebarProvider>
+            <WebSidebar />
+
+            <SidebarInset>
+                <Outlet />
+            </SidebarInset>
+        </SidebarProvider>
     );
 }
