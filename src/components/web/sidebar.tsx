@@ -1,4 +1,5 @@
 import { CONFIG } from "@/config.ts";
+import { componentPages } from "@/lib/content";
 import { Link } from "@tanstack/react-router";
 import { Button } from "../ui/button";
 import {
@@ -6,6 +7,7 @@ import {
     SidebarContent,
     SidebarGroup,
     SidebarGroupContent,
+    SidebarGroupLabel,
     SidebarHeader,
     SidebarMenu,
     SidebarMenuButton,
@@ -29,7 +31,7 @@ function WebSidebarHeader() {
     );
 }
 
-function WebSidebarNav() {
+function WebSidebarMainNav() {
     return (
         <SidebarGroup>
             <SidebarGroupContent>
@@ -54,12 +56,40 @@ function WebSidebarNav() {
     );
 }
 
+function WebSidebarComponentsNav() {
+    return (
+        <SidebarGroup>
+            <SidebarGroupLabel>components</SidebarGroupLabel>
+            <SidebarGroupContent>
+                <SidebarMenu>
+                    {componentPages.map(({ slug, title }) => (
+                        <SidebarMenuItem key={slug}>
+                            <SidebarMenuButton
+                                render={
+                                    <Link
+                                        to="/components/$components"
+                                        params={{ components: slug }}
+                                        activeProps={{ "data-active": true }}
+                                    />
+                                }
+                            >
+                                {title}
+                            </SidebarMenuButton>
+                        </SidebarMenuItem>
+                    ))}
+                </SidebarMenu>
+            </SidebarGroupContent>
+        </SidebarGroup>
+    );
+}
+
 function WebSidebar() {
     return (
         <Sidebar>
             <WebSidebarHeader />
             <SidebarContent>
-                <WebSidebarNav />
+                <WebSidebarMainNav />
+                <WebSidebarComponentsNav />
             </SidebarContent>
         </Sidebar>
     );

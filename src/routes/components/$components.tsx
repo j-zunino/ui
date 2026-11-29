@@ -1,12 +1,9 @@
+import { loadComponentPage } from "@/lib/content";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 
-const pages = import.meta.glob<{ default: React.ComponentType }>(
-    "/src/content/components/**/*.mdx",
-);
-
-export const Route = createFileRoute("/components/$comp")({
+export const Route = createFileRoute("/components/$components")({
     loader: async ({ params }) => {
-        const loadPage = pages[`/src/content/components/${params.comp}.mdx`];
+        const loadPage = loadComponentPage(params.components);
 
         if (!loadPage) throw notFound();
 
