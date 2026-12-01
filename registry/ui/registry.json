@@ -2,42 +2,69 @@
     "$schema": "https://ui.shadcn.com/schema/registry.json",
     "items": [
         {
-            "name": "responsive-popover",
-            "title": "Responsive Popover",
-            "description": "A popover that opens on hover on desktop and on tap on mobile.",
+            "name": "button",
+            "type": "registry:ui",
+            "title": "Button",
+            "description": "A button or component that looks like one.",
             "dependencies": [
                 "@base-ui/react",
-                "cn",
-                "usehooks-ts"
-            ],
-            "files": [
-                {
-                    "path": "responsive-popover.tsx",
-                    "type": "registry:ui"
-                }
-            ],
-            "type": "registry:ui"
-        },
-        {
-            "name": "combobox-tabs",
-            "title": "Combobox Tabs",
-            "description": "A select with a scoped category rail.",
-            "dependencies": [
-                "@base-ui/react",
-                "@tabler/icons-react",
                 "class-variance-authority",
                 "cn"
             ],
-            "registryDependencies": [
-                "combobox"
+            "files": [
+                {
+                    "path": "button.tsx",
+                    "type": "registry:ui"
+                }
+            ]
+        },
+        {
+            "name": "checkbox",
+            "type": "registry:ui",
+            "title": "Checkbox",
+            "description": "A control that allows the user to toggle between checked and not checked.",
+            "dependencies": [
+                "@base-ui/react",
+                "@tabler/icons-react",
+                "cn"
             ],
             "files": [
                 {
-                    "path": "combobox-tabs.tsx",
+                    "path": "checkbox.tsx",
                     "type": "registry:ui"
                 }
+            ]
+        },
+        {
+            "name": "input",
+            "type": "registry:ui",
+            "title": "Input",
+            "description": "A form input field.",
+            "dependencies": [
+                "@base-ui/react",
+                "cn"
             ],
-            "type": "registry:ui"
+            "files": [
+                {
+                    "path": "input.tsx",
+                    "type": "registry:ui"
+                }
+            ]
+        },
+        {
+            "name": "textarea",
+            "type": "registry:ui",
+            "title": "Textarea",
+            "description": "A form textarea.",
+            "dependencies": [
+                "cn"
+            ],
+            "files": [
+                {
+                    "path": "textarea.tsx",
+                    "type": "registry:ui"
+                }
+            ]
         }
     ]
 }

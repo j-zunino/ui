@@ -4,38 +4,65 @@
   "homepage": "https://github.com/j-zunino/ui",
   "items": [
     {
-      "name": "responsive-popover",
-      "title": "Responsive Popover",
-      "description": "A popover that opens on hover on desktop and on tap on mobile.",
+      "name": "button",
+      "title": "Button",
+      "description": "A button or component that looks like one.",
       "dependencies": [
         "@base-ui/react",
-        "cn",
-        "usehooks-ts"
+        "class-variance-authority",
+        "cn"
       ],
       "files": [
         {
-          "path": "registry/ui/responsive-popover.tsx",
+          "path": "registry/ui/button.tsx",
           "type": "registry:ui"
         }
       ],
       "type": "registry:ui"
     },
     {
-      "name": "combobox-tabs",
-      "title": "Combobox Tabs",
-      "description": "A select with a scoped category rail.",
+      "name": "checkbox",
+      "title": "Checkbox",
+      "description": "A control that allows the user to toggle between checked and not checked.",
       "dependencies": [
         "@base-ui/react",
         "@tabler/icons-react",
-        "class-variance-authority",
         "cn"
-      ],
-      "registryDependencies": [
-        "combobox"
       ],
       "files": [
         {
-          "path": "registry/ui/combobox-tabs.tsx",
+          "path": "registry/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "input",
+      "title": "Input",
+      "description": "A form input field.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "textarea",
+      "title": "Textarea",
+      "description": "A form textarea.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/textarea.tsx",
           "type": "registry:ui"
         }
       ],

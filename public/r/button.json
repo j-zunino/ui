@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "title": "Button",
+  "description": "A button or component that looks like one.",
+  "dependencies": [
+    "@base-ui/react",
+    "class-variance-authority",
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/button.tsx",
+      "content": "import { Button as ButtonPrimitive } from \"@base-ui/react/button\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\nimport { cn } from \"cn\";\n\n// TODO: Invalid state\n\nconst buttonVariants = cva(\n    [\n        \"inline-flex shrink-0 items-center justify-center gap-1.5 border-2 border-transparent text-base font-medium select-none\",\n        \"[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5\",\n        \"ring-primary/40 outline-none focus-visible:ring-3 dark:ring-primary/20\",\n        \"disabled:cursor-not-allowed disabled:opacity-50\",\n    ],\n    {\n        variants: {\n            variant: {\n                default: [\n                    \"bg-primary text-primary-foreground\",\n                    \"hover:bg-foreground\",\n                ],\n                secondary: [\n                    \"text-foreground ring-foreground/20!\",\n                    \"hover:bg-foreground/10\",\n                    \"focus-visible:bg-foreground/10\",\n                ],\n                ghost: [\n                    \"text-primary\",\n                    \"hover:bg-primary hover:text-primary-foreground\",\n                ],\n                outline: [\n                    \"border-primary text-primary\",\n                    \"hover:bg-primary hover:text-primary-foreground\",\n                    \"focus-visible:bg-primary focus-visible:text-primary-foreground\",\n                ],\n                link: [\n                    \"font-bold text-primary underline decoration-foreground/40\",\n                    \"hover:bg-primary hover:text-primary-foreground hover:decoration-primary-foreground\",\n                    \"focus-visible:bg-primary focus-visible:text-primary-foreground focus-visible:decoration-primary-foreground\",\n                    \"px-0!\",\n                ],\n                destructive: [\n                    \"border-destructive text-destructive ring-destructive/40!\",\n                    \"hover:bg-destructive hover:text-primary-foreground\",\n                    \"focus-visible:bg-destructive focus-visible:text-background\",\n                ],\n            },\n            size: {\n                default: \"h-7 px-2\",\n                icon: \"size-7\",\n            },\n        },\n        defaultVariants: {\n            variant: \"default\",\n            size: \"default\",\n        },\n    },\n);\n\nfunction Button({\n    className,\n    variant = \"default\",\n    size = \"default\",\n    ...props\n}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {\n    return (\n        <ButtonPrimitive\n            data-slot=\"button\"\n            className={cn(buttonVariants({ variant, size, className }))}\n            {...props}\n        />\n    );\n}\n\nexport { Button, buttonVariants };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
