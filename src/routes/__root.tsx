@@ -1,3 +1,4 @@
+import { mdxComponents } from "@/components/mdx/mdx-components";
 import { Button } from "@/components/ui/button";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { WebSidebar } from "@/components/web/sidebar";
@@ -26,7 +27,7 @@ function Root() {
             <WebSidebar />
 
             <SidebarInset>
-                <MDXProvider>
+                <MDXProvider components={mdxComponents}>
                     <Outlet />
                 </MDXProvider>
             </SidebarInset>

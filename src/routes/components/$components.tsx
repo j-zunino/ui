@@ -3,22 +3,32 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/components/$components")({
     loader: async ({ params }) => {
-        const loadPage = loadComponentPage(params.components);
+        const page = loadComponentPage(params.components);
 
-        if (!loadPage) throw notFound();
+        if (!page) throw notFound();
+
+        const { default: Page } = await page.load();
 
         return {
-            Page: (await loadPage()).default,
+            Page,
+            title: page.frontmatter.title,
+            description: page.frontmatter.description,
         };
     },
     component: RouteComponent,
 });
 
 function RouteComponent() {
-    const { Page } = Route.useLoaderData();
+    const { Page, title, description } = Route.useLoaderData();
 
     return (
-        <article className="typeset typeset-docs mx-auto w-full max-w-[80ch]">
+        <article className="typeset typeset-docs mx-auto w-full max-w-[80ch] py-12">
+            <header>
+                <h1>{title}</h1>
+                {description && (
+                    <p className="m-0 text-muted-foreground">{description}</p>
+                )}
+            </header>
             <Page />
         </article>
     );
