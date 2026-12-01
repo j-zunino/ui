@@ -2,8 +2,8 @@ import type { LinkProps } from "@tanstack/react-router";
 
 const CONFIG = {
     link: {
-        host: "",
-        github: "",
+        host: "https://ui.jzunino.com.ar/",
+        github: "https://github.com/j-zunino/ui",
     },
     nav: {
         home: {
