@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea",
+  "title": "Textarea",
+  "description": "A form textarea.",
+  "dependencies": [
+    "cn"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/textarea.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"cn\";\n\n// TODO: Style type: file\n\nfunction Textarea({ className, ...props }: React.ComponentProps<\"textarea\">) {\n    return (\n        <textarea\n            data-slot=\"textarea\"\n            className={cn(\n                [\n                    \"field-sizing-content min-h-[2lh] w-full min-w-0 border-2 border-border px-1.5 text-base\",\n                    \"ring-primary/40 outline-none dark:ring-primary/20\",\n                    \"focus-visible:border-primary focus-visible:ring-3\",\n                    \"placeholder:text-muted-foreground\",\n                    \"disabled:cursor-not-allowed disabled:opacity-50\",\n                    \"aria-invalid:border-destructive aria-invalid:text-destructive aria-invalid:ring-destructive/40! aria-invalid:focus-visible:border-destructive\",\n                ],\n                className,\n            )}\n            {...props}\n        />\n    );\n}\n\nexport { Textarea };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

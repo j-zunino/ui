@@ -1,6 +1,72 @@
 {
-    "$schema": "https://ui.shadcn.com/schema/registry.json",
-    "name": "jzunino",
-    "homepage": "https://github.com/j-zunino/ui",
-    "items": []
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "jzunino",
+  "homepage": "https://github.com/j-zunino/ui",
+  "items": [
+    {
+      "name": "button",
+      "title": "Button",
+      "description": "A button or component that looks like one.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "checkbox",
+      "title": "Checkbox",
+      "description": "A control that allows the user to toggle between checked and not checked.",
+      "dependencies": [
+        "@base-ui/react",
+        "@tabler/icons-react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "input",
+      "title": "Input",
+      "description": "A form input field.",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "textarea",
+      "title": "Textarea",
+      "description": "A form textarea.",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    }
+  ]
 }
