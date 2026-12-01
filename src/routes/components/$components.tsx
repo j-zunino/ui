@@ -18,7 +18,7 @@ function RouteComponent() {
     const { Page } = Route.useLoaderData();
 
     return (
-        <article className="typeset">
+        <article className="typeset typeset-docs mx-auto w-full max-w-[80ch]">
             <Page />
         </article>
     );
