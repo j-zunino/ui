@@ -1,5 +1,6 @@
-import type { ComponentProps, ReactNode } from "react";
 import type { MDXComponents } from "mdx/types";
+import type { ComponentProps, ReactNode } from "react";
+import { Button } from "../ui/button";
 
 function getNodeText(node: ReactNode): string {
     if (typeof node === "string" || typeof node === "number") {
@@ -33,17 +34,13 @@ function HeadingAnchor({ id, children }: { id?: string; children: ReactNode }) {
     if (!id) return <>{children}</>;
 
     return (
-        <a className="group no-underline" href={`#${id}`}>
-            <span className="hover:after: underline-offset-4 group-hover:underline">
-                {children}
-            </span>
-            <span
-                aria-hidden
-                className="ml-2 text-muted-foreground opacity-0 group-hover:opacity-100"
-            >
-                #
-            </span>
-        </a>
+        <Button
+            variant="link"
+            render={<a href={`#${id}`} />}
+            nativeButton={false}
+        >
+            {children}
+        </Button>
     );
 }
 
