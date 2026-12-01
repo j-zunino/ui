@@ -22,14 +22,18 @@ function RouteComponent() {
     const { Page, title, description } = Route.useLoaderData();
 
     return (
-        <article className="typeset typeset-docs mx-auto w-full max-w-[80ch] py-12">
-            <header>
-                <h1>{title}</h1>
-                {description && (
-                    <p className="m-0 text-muted-foreground">{description}</p>
-                )}
-            </header>
-            <Page />
-        </article>
+        <div className="mx-auto w-full max-w-[80ch] py-12">
+            <article className="typeset typeset-docs">
+                <header>
+                    <h1>{title}</h1>
+                    {description && (
+                        <p className="m-0 text-muted-foreground">
+                            {description}
+                        </p>
+                    )}
+                </header>
+                <Page />
+            </article>
+        </div>
     );
 }

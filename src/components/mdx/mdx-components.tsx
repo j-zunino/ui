@@ -74,4 +74,4 @@ const mdxComponents: MDXComponents = {
     h6: h("h6"),
 };
 
-export { mdxComponents };
+export { mdxComponents, HeadingAnchor };
