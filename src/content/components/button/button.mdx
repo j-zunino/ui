@@ -3,6 +3,10 @@ title: Button
 description: Render a button or component that looks like one.
 ---
 
+import { ComponentPreview } from "@/components/mdx/component-preview";
+import { Button } from "@/components/ui/button";
+import { IconPlus } from "@tabler/icons-react";
+
 ## Example
 
 <ComponentPreview>
@@ -10,6 +14,12 @@ description: Render a button or component that looks like one.
 </ComponentPreview>
 
 ## Installation
+
+Install the component directly from the GitHub registry:
+
+```bash
+pnpm dlx shadcn@latest add j-zunino/ui/button
+```
 
 ## Usage
 
@@ -25,6 +35,26 @@ import { Button } from "@/components/ui/button";
 
 Use the `variant` prop to change the button variant.
 
+<ComponentPreview>
+    <div className="flex flex-wrap items-center justify-center gap-2">
+        <Button>Default</Button>
+        <Button variant="secondary">Secondary</Button>
+        <Button variant="ghost">Ghost</Button>
+        <Button variant="outline">Outline</Button>
+        <Button variant="link">Link</Button>
+        <Button variant="destructive">Destructive</Button>
+    </div>
+</ComponentPreview>
+
 ## Sizes
 
 Use the `size` prop to change the button size.
+
+<ComponentPreview>
+    <div className="flex items-center justify-center gap-2">
+        <Button>Default</Button>
+        <Button size="icon" aria-label="Add">
+            <IconPlus />
+        </Button>
+    </div>
+</ComponentPreview>

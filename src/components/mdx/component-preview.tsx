@@ -35,7 +35,7 @@ export function ComponentPreview({
     const card = (
         <div
             data-slot="component-preview"
-            className={cn("flex flex-col overflow-hidden bg-card", className)}
+            className={cn("flex flex-col overflow-hidden border", className)}
             {...props}
         >
             <div

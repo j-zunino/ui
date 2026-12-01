@@ -1,7 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
 import type { MDXComponents } from "mdx/types";
-import { Button } from "@/components/ui/button";
-import { ComponentPreview } from "./component-preview";
 
 function getNodeText(node: ReactNode): string {
     if (typeof node === "string" || typeof node === "number") {
@@ -77,8 +75,6 @@ const mdxComponents: MDXComponents = {
     h4: h("h4"),
     h5: h("h5"),
     h6: h("h6"),
-    ComponentPreview,
-    Button: (props) => <Button className="not-typeset" {...props} />,
 };
 
 export { mdxComponents };

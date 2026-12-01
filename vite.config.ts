@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import mdx from "@mdx-js/rollup";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
@@ -8,7 +9,21 @@ import remarkMdxFrontmatter from "remark-mdx-frontmatter";
 import { defineConfig } from "vite";
 
 const config = defineConfig({
-    resolve: { tsconfigPaths: true },
+    resolve: {
+        alias: [
+            {
+                find: /^@\/registry\//,
+                replacement: fileURLToPath(
+                    new URL("./registry/", import.meta.url),
+                ),
+            },
+            {
+                find: /^@\//,
+                replacement: fileURLToPath(new URL("./src/", import.meta.url)),
+            },
+        ],
+        tsconfigPaths: true,
+    },
     plugins: [
         tanstackRouter({ target: "react", autoCodeSplitting: true }),
         {
