@@ -22,7 +22,7 @@ function RouteComponent() {
     const { Page, title, description } = Route.useLoaderData();
 
     return (
-        <div className="mx-auto w-full max-w-[80ch] py-12">
+        <>
             <article className="typeset typeset-docs">
                 <header>
                     <h1>{title}</h1>
@@ -34,6 +34,6 @@ function RouteComponent() {
                 </header>
                 <Page />
             </article>
-        </div>
+        </>
     );
 }
