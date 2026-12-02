@@ -65,6 +65,50 @@
                     "type": "registry:ui"
                 }
             ]
+        },
+        {
+            "name": "sheet",
+            "type": "registry:ui",
+            "title": "Sheet",
+            "description": "A dialog that slides in from the edge of the screen.",
+            "dependencies": [
+                "@base-ui/react",
+                "@tabler/icons-react",
+                "cn"
+            ],
+            "registryDependencies": [
+                "j-zunino/ui/button"
+            ],
+            "files": [
+                {
+                    "path": "sheet.tsx",
+                    "type": "registry:ui"
+                }
+            ]
+        },
+        {
+            "name": "sidebar",
+            "type": "registry:ui",
+            "title": "Sidebar",
+            "description": "A composable, responsive navigation sidebar.",
+            "dependencies": [
+                "@base-ui/react",
+                "@tabler/icons-react",
+                "cn",
+                "usehooks-ts"
+            ],
+            "registryDependencies": [
+                "j-zunino/ui/button",
+                "j-zunino/ui/input",
+                "j-zunino/ui/sheet",
+                "separator"
+            ],
+            "files": [
+                {
+                    "path": "sidebar.tsx",
+                    "type": "registry:ui"
+                }
+            ]
         }
     ]
 }
