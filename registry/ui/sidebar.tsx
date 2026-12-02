@@ -1,7 +1,13 @@
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
-import { Sheet, SheetClose, SheetContent } from "@/components/ui/sheet";
+import {
+    Sheet,
+    SheetContent,
+    SheetDescription,
+    SheetHeader,
+    SheetTitle,
+} from "@/components/ui/sheet";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { IconLayoutSidebar } from "@tabler/icons-react";
@@ -35,6 +41,14 @@ const CONFIG = {
 
 const MOBILE_BREAKPOINT = 768;
 
+function readSidebarCookie(): boolean | undefined {
+    if (typeof document === "undefined") return undefined;
+    const match = document.cookie.match(
+        new RegExp(`(?:^|;\\s*)${CONFIG.cookie.name}=(true|false)`),
+    );
+    return match ? match[1] === "true" : undefined;
+}
+
 function useIsMobile() {
     return useMediaQuery(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`, {
         defaultValue: false,
@@ -62,7 +76,7 @@ function useSidebar() {
 }
 
 function SidebarProvider({
-    defaultOpen = true,
+    defaultOpen,
     open: openProp,
     onOpenChange,
     className,
@@ -73,7 +87,9 @@ function SidebarProvider({
     open?: boolean;
     onOpenChange?: (open: boolean) => void;
 }) {
-    const [_open, _setOpen] = React.useState(defaultOpen);
+    const [_open, _setOpen] = React.useState(
+        () => defaultOpen ?? readSidebarCookie() ?? true,
+    );
     const open = openProp ?? _open;
     const isMobile = useIsMobile();
 
@@ -143,7 +159,6 @@ function Sidebar({
                     data-state={openMobile ? "open" : "closed"}
                     side="left"
                     showCloseButton={false}
-                    aria-label="Sidebar"
                     style={
                         {
                             "--sidebar-width-mobile": CONFIG.size.mobile,
@@ -156,7 +171,12 @@ function Sidebar({
                     )}
                     {...props}
                 >
-                    <SheetClose className="sr-only">Close sidebar</SheetClose>
+                    <SheetHeader className="sr-only">
+                        <SheetTitle>Sidebar</SheetTitle>
+                        <SheetDescription>
+                            Displays the mobile sidebar.
+                        </SheetDescription>
+                    </SheetHeader>
                     {children}
                 </SheetContent>
             </Sheet>
