@@ -1,15 +1,15 @@
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
+import { Sheet, SheetClose, SheetContent } from "@/components/ui/sheet";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { IconLayoutSidebar } from "@tabler/icons-react";
 import { cn } from "cn";
 import * as React from "react";
-import { useEventCallback } from "usehooks-ts";
+import { useEventCallback, useMediaQuery } from "usehooks-ts";
 
 // TODO:
-//     - Mobile support
 //     - Adjust SidebarGroupLabel & SidebarGroupAction
 //
 //     Components
@@ -33,9 +33,20 @@ const CONFIG = {
     },
 };
 
+const MOBILE_BREAKPOINT = 768;
+
+function useIsMobile() {
+    return useMediaQuery(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`, {
+        defaultValue: false,
+    });
+}
+
 type SidebarContextValue = {
+    isMobile: boolean;
     open: boolean;
     setOpen: (open: boolean) => void;
+    openMobile: boolean;
+    setOpenMobile: (open: boolean) => void;
     toggleSidebar: () => void;
 };
 
@@ -64,6 +75,9 @@ function SidebarProvider({
 }) {
     const [_open, _setOpen] = React.useState(defaultOpen);
     const open = openProp ?? _open;
+    const isMobile = useIsMobile();
+
+    const [_openMobile, _setOpenMobile] = React.useState(false);
 
     const setOpen = useEventCallback((next: boolean) => {
         if (openProp === undefined) _setOpen(next);
@@ -71,13 +85,28 @@ function SidebarProvider({
         document.cookie = `${CONFIG.cookie.name}=${next};path=/;max-age=${CONFIG.cookie.max_age}`;
     });
 
+    const setOpenMobile = useEventCallback((next: boolean) => {
+        _setOpenMobile(next);
+    });
+
     const toggleSidebar = useEventCallback(() => {
+        if (isMobile) {
+            setOpenMobile(!_openMobile);
+            return;
+        }
         setOpen(!open);
     });
 
     const value = React.useMemo<SidebarContextValue>(
-        () => ({ open, setOpen, toggleSidebar }),
-        [open, setOpen, toggleSidebar],
+        () => ({
+            isMobile,
+            open,
+            setOpen,
+            openMobile: _openMobile,
+            setOpenMobile,
+            toggleSidebar,
+        }),
+        [isMobile, open, setOpen, _openMobile, setOpenMobile, toggleSidebar],
     );
 
     return (
@@ -98,20 +127,56 @@ function SidebarProvider({
     );
 }
 
-function Sidebar({ className, ...props }: React.ComponentProps<"aside">) {
-    const { open } = useSidebar();
+function Sidebar({
+    className,
+    style,
+    children,
+    ...props
+}: React.ComponentProps<"div">) {
+    const { open, isMobile, openMobile, setOpenMobile } = useSidebar();
+
+    if (isMobile) {
+        return (
+            <Sheet open={openMobile} onOpenChange={setOpenMobile}>
+                <SheetContent
+                    data-slot="sidebar"
+                    data-state={openMobile ? "open" : "closed"}
+                    side="left"
+                    showCloseButton={false}
+                    aria-label="Sidebar"
+                    style={
+                        {
+                            "--sidebar-width-mobile": CONFIG.size.mobile,
+                            ...style,
+                        } as React.CSSProperties
+                    }
+                    className={cn(
+                        "w-(--sidebar-width-mobile) gap-2 bg-sidebar p-0 data-[side=left]:w-(--sidebar-width-mobile)",
+                        className,
+                    )}
+                    {...props}
+                >
+                    <SheetClose className="sr-only">Close sidebar</SheetClose>
+                    {children}
+                </SheetContent>
+            </Sheet>
+        );
+    }
 
     return (
         <aside
             data-slot="sidebar"
             data-state={open ? "open" : "closed"}
+            style={style}
             className={cn(
                 "sticky top-0 flex h-svh w-(--sidebar-width) shrink-0 flex-col gap-2 self-start bg-sidebar",
                 "data-[state=closed]:hidden",
                 className,
             )}
             {...props}
-        />
+        >
+            {children}
+        </aside>
     );
 }
 
@@ -120,14 +185,14 @@ function SidebarTrigger({
     onClick,
     ...props
 }: React.ComponentProps<typeof Button>) {
-    const { open, toggleSidebar } = useSidebar();
+    const { isMobile, open, openMobile, toggleSidebar } = useSidebar();
 
     return (
         <Button
             data-slot="sidebar-trigger"
             variant="secondary"
             size="icon"
-            aria-expanded={open}
+            aria-expanded={isMobile ? openMobile : open}
             className={cn(className)}
             onClick={(event) => {
                 onClick?.(event);

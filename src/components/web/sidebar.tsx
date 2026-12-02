@@ -1,6 +1,7 @@
 import { CONFIG } from "@/config.ts";
 import { componentPages } from "@/lib/content";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { Button } from "../ui/button";
 import {
     Sidebar,
@@ -12,6 +13,7 @@ import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
+    useSidebar,
 } from "../ui/sidebar";
 
 function WebSidebarHeader() {
@@ -84,6 +86,13 @@ function WebSidebarComponentsNav() {
 }
 
 function WebSidebar() {
+    const { setOpenMobile } = useSidebar();
+    const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+    useEffect(() => {
+        setOpenMobile(false);
+    }, [pathname, setOpenMobile]);
+
     return (
         <Sidebar>
             <WebSidebarHeader />
